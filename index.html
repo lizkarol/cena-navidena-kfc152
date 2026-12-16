@@ -246,21 +246,58 @@
       transform: rotate(-12.96deg);
     }
 
-    /* --- CAPA 3: DOS CAMPOS SEPARADOS (NOMBRE Y ÁREA) --- */
+  /* --- CAPA 3: DOS CAMPOS SEPARADOS (NOMBRE Y ÁREA - MÁS GRANDES) --- */
     .rsvp-input {
       position: absolute;
-      left: 58.6%;
-      width: 27.6%;
-      height: 4.5%;
+      left: 56.8%;
+      width: 31.6%;
+      height: 5.6%;
       z-index: 3;
       background: #ffffff;
-      border: 2px solid #000;
-      border-radius: 7px;
-      padding: 0 8px;
+      border: 2.5px solid #000;
+      box-shadow: 2px 2px 0 #000;
+      border-radius: 9px;
+      padding: 0 10px;
       font-family: 'Patrick Hand', cursive;
-      font-size: clamp(10px, 1.9vw, 17px);
+      font-size: clamp(13px, 2.35vw, 19px);
+      font-weight: bold;
+      line-height: 1;
       color: #111;
       outline: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .rsvp-input:focus {
+      z-index: 20;
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 0 3px #facc15;
+    }
+    .rsvp-input.error-campo {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    .input-nombre { top: 35.4%; }
+    .input-area   { top: 41.8%; }
+
+    select.rsvp-input {
+      cursor: pointer;
+      padding-right: 22px;
+      color: #6b7280;
+    }
+    select.rsvp-input.seleccionado {
+      color: #111;
+    }
+
+    /* Ajuste extra para pantallas de celular */
+    @media (max-width: 600px) {
+      .rsvp-input {
+        left: 56.2%;
+        width: 32.8%;
+        height: 5.8%;
+        padding: 0 7px;
+        font-size: clamp(12.5px, 3.2vw, 16px);
+      }
+      .input-nombre { top: 35.2%; }
+      .input-area   { top: 41.7%; }
     }
     .rsvp-input:focus {
       box-shadow: 0 0 0 2px #facc15;
